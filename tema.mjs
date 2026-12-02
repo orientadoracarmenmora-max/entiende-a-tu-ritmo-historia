@@ -8,6 +8,7 @@ const sections = [
       ]
     ],
     "keys": [
+      "A finales del siglo XVIII",
       "Edad Moderna",
       "Edad Contemporánea",
       "Antiguo Régimen",
