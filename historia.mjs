@@ -107,7 +107,8 @@ function narrationCue(sectionIndex, type, text) {
   }
   if (sectionIndex === 1) {
     if (type === 'h3' && text === 'Fases') {
-      return {prefix: 'Ahora, las ', suffix: ' de la Revolución Francesa.'};
+      const lead = 'Ahora vamos a ver las ';
+      return {prefix: lead + 'fases de la Revolución Francesa.', skip: text.length, lead};
     }
     if (phaseCues[type]) return {prefix: phaseCues[type]};
   }
