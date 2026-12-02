@@ -64,6 +64,28 @@ function addControls(page, title, top, blocks) {
   control.stop.addEventListener('click', () => stopReading());
 }
 
+const phaseCues = {
+  '1.': 'Fase uno, ',
+  '2.': 'Fase dos, ',
+  '3.': 'Fase tres, ',
+  '4.': 'Fase cuatro, '
+};
+
+function narrationCue(sectionIndex, type, text) {
+  if (sectionIndex === 1) {
+    if (type === 'h3' && text === 'Fases') {
+      return {prefix: 'Ahora, las ', suffix: ' de la Revolución Francesa.'};
+    }
+    if (phaseCues[type]) return {prefix: phaseCues[type]};
+  }
+  if (sectionIndex === 2) {
+    if (text.startsWith('Consulado ')) return {prefix: 'Primera etapa, el '};
+    if (text.startsWith('Imperio ')) return {prefix: 'Segunda etapa, el '};
+    if (text.startsWith('Final.')) return {replacement: 'Por último, el regreso y la derrota de Napoleón.'};
+  }
+  return {};
+}
+
 function setupSections() {
   for (const [index, section] of sections.entries()) {
     const page = pages[index < 2 ? 0 : 1];
@@ -95,7 +117,7 @@ function setupSections() {
         else group = {title: text, blocks: []};
         groups.push(group);
       }
-      group.blocks.push({text, terms});
+      group.blocks.push({text, terms, cue: narrationCue(index, type, text)});
     }
     if (!groups.length) groups.push(group);
     groups.forEach(({title, blocks}, i) => addControls(page, title, positions[index][i], blocks));
@@ -212,10 +234,14 @@ async function startOrResume(controls, blocks) {
     const [model] = await Promise.all([loadVoice(), audio.resume()]);
     if (signal.aborted) return;
     run.frame = requestAnimationFrame(showMarks);
-    for (const {text, terms} of blocks) {
+    for (const {text, terms, cue} of blocks) {
       for (const {segment, index} of sentenceSegmenter.segment(text)) {
         const sentence = segment.trimEnd();
-        const pcm = await model.synth(spokenText(sentence), {voice: 'Guillermo', signal});
+        const prefix = index === 0 ? cue.prefix ?? '' : '';
+        const suffix = index === 0 ? cue.suffix ?? '' : '';
+        const replacement = index === 0 ? cue.replacement : undefined;
+        const narrated = replacement ?? prefix + sentence + suffix;
+        const pcm = await model.synth(spokenText(narrated), {voice: 'Guillermo', signal});
         if (signal.aborted) return;
         if (!pcm.length) continue;
         const buffer = audio.createBuffer(1, pcm.length, model.sampleRate);
@@ -224,10 +250,10 @@ async function startOrResume(controls, blocks) {
         source.buffer = buffer;
         source.connect(audio.destination);
         const start = Math.max(end, audio.currentTime + 0.045);
-        const total = speechWeight(sentence);
+        const total = speechWeight(narrated);
         for (const {offset, lines} of terms) {
           if (offset < index || offset >= index + sentence.length) continue;
-          const fraction = speechWeight(sentence.slice(0, offset - index)) / total;
+          const fraction = replacement ? 0 : speechWeight(prefix + sentence.slice(0, offset - index)) / total;
           pendingMarks.push({lines, time: start + fraction * buffer.duration});
         }
         last = new Promise(resolve => {
