@@ -22,7 +22,7 @@ main { max-width: 58rem; margin-inline: auto; padding: .5rem; }
   display: none;
   position: absolute;
   border-radius: 2px;
-  background: rgb(244 157 201 / 55%);
+  background: rgb(247 177 213 / 38%);
 }
 .subrayado.visible { display: block; }
 .mandos-apartado {

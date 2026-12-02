@@ -68,18 +68,15 @@ function setupSections() {
   for (const [index, section] of sections.entries()) {
     const page = pages[index < 2 ? 0 : 1];
     const layer = page.querySelector('.subrayados');
-    const words = [...section.keys].sort((a, b) => b.length - a.length);
+    const words = [...section.keys].sort((a, b) => b.length - a.length)
+      .map(word => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
     const pattern = new RegExp(
       '(?<![\\p{L}\\p{N}])(?:' + words.join('|') + ')(?![\\p{L}\\p{N}])', 'giu'
     );
     let markIndex = 0;
-    let group;
     const groups = [];
-    if (!section.literal.some(([type]) => type === 'h3')) {
-      group = {title: section.title, blocks: [{text: section.title, terms: []}]};
-      groups.push(group);
-    }
-    for (const [type, text] of section.literal) {
+    let group = {title: section.title, blocks: []};
+    for (const [type, text] of [['h2', section.title], ...section.literal]) {
       const terms = Array.from(text.matchAll(pattern), match => ({
         offset: match.index,
         lines: marks[index][markIndex++].map(({x,y,w,h}) => {
@@ -94,12 +91,13 @@ function setupSections() {
         })
       }));
       if (type === 'h3') {
-        group = {title: text, blocks: []};
+        if (groups.length === 0) group.title = text;
+        else group = {title: text, blocks: []};
         groups.push(group);
-        if (groups.length === 1) group.blocks.push({text: section.title, terms: []});
       }
       group.blocks.push({text, terms});
     }
+    if (!groups.length) groups.push(group);
     groups.forEach(({title, blocks}, i) => addControls(page, title, positions[index][i], blocks));
   }
 }

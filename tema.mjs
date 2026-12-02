@@ -16,7 +16,9 @@ const sections = [
       "soberanía nacional",
       "parlamentarismo inglés",
       "independencia de EEUU",
-      "Revolución Francesa"
+      "Revolución Francesa",
+      "1689",
+      "1776"
     ]
   },
   {
@@ -102,7 +104,21 @@ const sections = [
       "Terror",
       "Termidorianos",
       "Directorio",
-      "sufragio censitario"
+      "sufragio censitario",
+      "La Revolución Francesa (1789-1799)",
+      "Causas",
+      "Fases",
+      "Asamblea Nacional (1789)",
+      "Asamblea Constituyente (1789-1791)",
+      "Convención (1792-1795)",
+      "Directorio (1795-1799)",
+      "14 de julio de 1789",
+      "1793",
+      "separación de poderes",
+      "privilegios feudales",
+      "nobleza",
+      "clero",
+      "precio del pan"
     ]
   },
   {
@@ -131,7 +147,16 @@ const sections = [
       "nacionalismo",
       "Cien Días",
       "Waterloo",
-      "Santa Elena"
+      "Santa Elena",
+      "El periodo napoleónico (1799-1815)",
+      "Consulado (1799-1804)",
+      "Imperio (1804-1814)",
+      "9 de noviembre de 1799",
+      "1814",
+      "1815",
+      "1821",
+      "Rusia",
+      "España"
     ]
   },
   {
@@ -164,7 +189,10 @@ const sections = [
       "Parlamento representativo",
       "Nacionalismo",
       "independencia",
-      "unificación"
+      "unificación",
+      "La Restauración (1815)",
+      "libertades individuales",
+      "propiedad privada"
     ]
   },
   {
@@ -221,7 +249,16 @@ const sections = [
       "Bismarck",
       "II Reich alemán",
       "Versalles",
-      "Guillermo I"
+      "Guillermo I",
+      "Las unificaciones nacionales",
+      "Italia (1860-1870)",
+      "Alemania (1864-1871)",
+      "1861",
+      "1870",
+      "1871",
+      "Dinamarca",
+      "Austria",
+      "Francia"
     ]
   },
   {
@@ -240,7 +277,8 @@ const sections = [
       "Restauración",
       "liberalismo",
       "nacionalismo",
-      "unificaciones"
+      "unificaciones",
+      "Conclusión"
     ]
   }
 ];
