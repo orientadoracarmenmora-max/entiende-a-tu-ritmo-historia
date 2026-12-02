@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e9">
+  <title>Entiende a tu ritmo - Historia</title>
+  <link rel="icon" href="./favicon.svg">
+  <link rel="stylesheet" href="./estilo.css?v=rosa-translucido">
+  <script defer src="./tema.mjs?v=audio-por-apartado"></script>
+  <script defer src="./marcas.mjs?v=audio-por-apartado"></script>
+  <script defer src="./historia.mjs?v=pronunciacion-historia"></script>
+</head>
+<body>
+  <main aria-labelledby="titulo-tema">
+    <h1 id="titulo-tema">La Revolución Francesa y el periodo napoleónico</h1>
+    <div class="estado" hidden>
+      <p id="estado" role="status"></p>
+      <progress id="carga" aria-label="Descarga de la voz de Guillermo" max="100" hidden></progress>
+    </div>
+    <section class="visor" id="pagina-1" aria-label="Página 1 de 2">
+      <figure class="documento">
+        <div class="hoja">
+          <img src="./pagina-1.png" width="1440" height="1863" alt="Página 1. Introducción, causas y fases de la Revolución Francesa.">
+          <div class="subrayados" aria-hidden="true"></div>
+        </div>
+        <div class="mandos"></div>
+      </figure>
+    </section>
+    <section class="visor" id="pagina-2" aria-label="Página 2 de 2" hidden>
+      <figure class="documento">
+        <div class="hoja">
+          <img src="./pagina-2.png" width="1440" height="1863" alt="Página 2. Periodo napoleónico, Restauración, unificaciones y conclusión.">
+          <div class="subrayados" aria-hidden="true"></div>
+        </div>
+        <div class="mandos"></div>
+      </figure>
+    </section>
+    <nav class="paginas" aria-label="Cambiar de página">
+      <button id="anterior" type="button" aria-label="Página anterior" hidden><span aria-hidden="true">←</span></button>
+      <button id="siguiente" type="button" aria-label="Página siguiente"><span aria-hidden="true">→</span></button>
+    </nav>
+  </main>
+</body>
+</html>

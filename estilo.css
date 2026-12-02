@@ -1,0 +1,76 @@
+:root {
+  color-scheme: light;
+  font: 100%/1.45 system-ui, sans-serif;
+  color: #242a29;
+  background: #f5f0e9;
+}
+body { margin: 0; }
+main { max-width: 58rem; margin-inline: auto; padding: .5rem; }
+[hidden] { display: none !important; }
+.visor { overflow-x: auto; background: white; }
+.documento {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.5rem;
+  min-width: 36.5rem;
+  margin: 0;
+  background: white;
+}
+.hoja, .mandos { position: relative; }
+.hoja img { display: block; width: 100%; height: auto; }
+.subrayados { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; }
+.subrayado {
+  display: none;
+  position: absolute;
+  border-radius: 2px;
+  background: rgb(244 157 201 / 55%);
+}
+.subrayado.visible { display: block; }
+.mandos-apartado {
+  position: absolute;
+  inset-inline-start: .2rem;
+  top: var(--posicion);
+  display: grid;
+  gap: 2px;
+}
+button {
+  font: inherit;
+  color: #224647;
+  background: white;
+  border: 1px solid #497477;
+  border-radius: .5rem;
+  cursor: pointer;
+}
+button:disabled { opacity: .43; cursor: default; }
+button:focus-visible { outline: 3px solid #8e3c66; outline-offset: 2px; }
+.mandos-apartado button {
+  display: grid;
+  place-items: center;
+  width: 2.65rem;
+  height: clamp(1.48rem, 3.1vw, 2.35rem);
+  padding: 0;
+}
+.mandos-apartado svg { width: 1.12rem; height: 1.12rem; fill: currentColor; }
+.mandos-apartado button:first-child { color: white; background: #245557; }
+.paginas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .75rem .25rem;
+}
+.paginas button { min-height: 2.75rem; padding: .3rem .6rem; }
+.estado { position: sticky; top: 0; z-index: 1; background: #f5f0e9; padding: .4rem; }
+#estado { margin: 0; }
+.estado { position: fixed; inset: .5rem .5rem auto; width: fit-content; max-width: calc(100vw - 2rem); margin-inline: auto; border-radius: .5rem; }
+h1 {
+  margin: .55rem .5rem .85rem;
+  color: #224647;
+  font-size: clamp(1.35rem, 3.8vw, 2rem);
+  line-height: 1.2;
+}
+.paginas button {
+  min-width: 3rem;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+#siguiente { margin-inline-start: auto; }
