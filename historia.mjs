@@ -71,7 +71,40 @@ const phaseCues = {
   '4.': 'Fase cuatro, '
 };
 
+const listCues = [
+  [],
+  [
+    ['Económicas: ', 'Primera causa, la económica: ', 'Primera causa, la '],
+    ['Sociales: ', 'Segunda causa, la social: ', 'Segunda causa, la '],
+    ['Político-ideológicas: ', 'Tercera causa, la político-ideológica: ', 'Tercera causa, la '],
+    ['Girondinos: ', 'Primera etapa, los girondinos: ', 'Primera etapa, los '],
+    ['Jacobinos: ', 'Segunda etapa, los jacobinos: ', 'Segunda etapa, los '],
+    ['Termidorianos: ', 'Tercera etapa, los termidorianos: ', 'Tercera etapa, los ']
+  ],
+  [
+    ['Final.', 'Por último, el regreso y la derrota de Napoleón.']
+  ],
+  [
+    ['Liberalismo: ', 'La primera es el liberalismo: ', 'La primera es el '],
+    ['Nacionalismo: ', 'La segunda es el nacionalismo: ', 'La segunda es el ']
+  ],
+  [
+    ['Cavour ', 'Primero, Cavour ', 'Primero, '],
+    ['Garibaldi ', 'Después, Garibaldi ', 'Después, '],
+    ['En 1861 ', 'Por último, en 1861 ', 'Por último, en '],
+    ['Prusia creó ', 'En lo económico, Prusia creó ', 'En lo económico, '],
+    ['Bismarck, ', 'En lo militar, Bismarck, ', 'En lo militar, '],
+    ['En 1871 ', 'Como resultado, en 1871 ', 'Como resultado, en ']
+  ],
+  []
+];
+
 function narrationCue(sectionIndex, type, text) {
+  const cue = listCues[sectionIndex].find(([opening]) => text.startsWith(opening));
+  if (cue) {
+    const [opening, prefix, lead = ''] = cue;
+    return {prefix, skip: opening.length, lead};
+  }
   if (sectionIndex === 1) {
     if (type === 'h3' && text === 'Fases') {
       return {prefix: 'Ahora, las ', suffix: ' de la Revolución Francesa.'};
@@ -81,7 +114,9 @@ function narrationCue(sectionIndex, type, text) {
   if (sectionIndex === 2) {
     if (text.startsWith('Consulado ')) return {prefix: 'Primera etapa, el '};
     if (text.startsWith('Imperio ')) return {prefix: 'Segunda etapa, el '};
-    if (text.startsWith('Final.')) return {replacement: 'Por último, el regreso y la derrota de Napoleón.'};
+  }
+  if (sectionIndex === 4 && text === 'Estaba dividida en seis Estados.') {
+    return {suffix: ' Para seguir su unificación, fíjate en tres momentos.'};
   }
   return {};
 }
@@ -237,10 +272,8 @@ async function startOrResume(controls, blocks) {
     for (const {text, terms, cue} of blocks) {
       for (const {segment, index} of sentenceSegmenter.segment(text)) {
         const sentence = segment.trimEnd();
-        const prefix = index === 0 ? cue.prefix ?? '' : '';
-        const suffix = index === 0 ? cue.suffix ?? '' : '';
-        const replacement = index === 0 ? cue.replacement : undefined;
-        const narrated = replacement ?? prefix + sentence + suffix;
+        const {prefix = '', suffix = '', skip = 0, lead = ''} = index === 0 ? cue : {};
+        const narrated = prefix + sentence.slice(skip) + suffix;
         const pcm = await model.synth(spokenText(narrated), {voice: 'Guillermo', signal});
         if (signal.aborted) return;
         if (!pcm.length) continue;
@@ -253,7 +286,9 @@ async function startOrResume(controls, blocks) {
         const total = speechWeight(narrated);
         for (const {offset, lines} of terms) {
           if (offset < index || offset >= index + sentence.length) continue;
-          const fraction = replacement ? 0 : speechWeight(prefix + sentence.slice(0, offset - index)) / total;
+          const position = offset - index;
+          const preceding = position < skip ? lead : prefix + sentence.slice(skip, position);
+          const fraction = speechWeight(preceding) / total;
           pendingMarks.push({lines, time: start + fraction * buffer.duration});
         }
         last = new Promise(resolve => {
